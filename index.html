@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Joudi — Interaction Designer &amp; UX Researcher</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><style>
+  /* ---------- tokens ---------- */
+  :root{
+    --bg: #ECEAE1;
+    --surface: #F7F6F0;
+    --surface-2: #E2DFD1;
+    --ink: #1C211E;
+    --ink-soft: #565A4F;
+    --ink-faint: #65695E;
+    --line: #D2CFBF;
+    --accent: #B0722A;
+    --accent-strong: #8F5B1F;
+    --accent-wash: #E6CB9E;
+    --teal: #3E5B5E;
+
+    --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+    color-scheme: light dark;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #11171A;
+      --surface: #1A2124;
+      --surface-2: #212A2C;
+      --ink: #ECE8DC;
+      --ink-soft: #ACAE9F;
+      --ink-faint: #6E7166;
+      --line: #2A3336;
+      --accent: #E3A15C;
+      --accent-strong: #F0B978;
+      --accent-wash: #3C2C17;
+      --teal: #86ABB0;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #11171A;
+    --surface: #1A2124;
+    --surface-2: #212A2C;
+    --ink: #ECE8DC;
+    --ink-soft: #ACAE9F;
+    --ink-faint: #6E7166;
+    --line: #2A3336;
+    --accent: #E3A15C;
+    --accent-strong: #F0B978;
+    --accent-wash: #3C2C17;
+    --teal: #86ABB0;
+  }
+
+  /* ---------- base ---------- */
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ max-width:100%; }
+  [hidden]{ display:none !important; }
+  a{ color: inherit; }
+  ::selection{ background: var(--accent-wash); color: var(--ink); }
+
+  h1,h2,h3{
+    font-family: var(--display);
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: balance;
+    margin: 0;
+  }
+  p{ margin: 0 0 1em; }
+  p:last-child{ margin-bottom: 0; }
+
+  .container{
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-inline: max(20px, env(safe-area-inset-left, 0px));
+  }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .measure{ max-width: 62ch; }
+
+  /* ---------- header ---------- */
+  .header{
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding-block: 16px;
+    gap: 16px;
+  }
+  .logo{
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 21px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    display: block;
+    line-height: 0;
+  }
+  .logo-img{ display:block; height: 62px; width: auto; margin-block: -12px; }
+  :root[data-theme="dark"] .logo-img{ filter: invert(1) brightness(.92); }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .logo-img{ filter: invert(1) brightness(.92); } }
+  .nav{ display:flex; gap: clamp(14px, 3vw, 28px); flex-wrap: wrap; }
+  .nav a{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration:none;
+    color: var(--ink-soft);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color .15s, border-color .15s;
+  }
+  .nav a:hover{ color: var(--ink); border-color: var(--accent); }
+  .theme-toggle{
+    font-family: var(--mono);
+    font-size: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 100px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .theme-toggle:hover{ color: var(--ink); border-color: var(--accent); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-block: clamp(56px, 9vw, 96px) clamp(40px, 6vw, 64px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,340px);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: end;
+  }
+  .hero h1{
+    font-size: clamp(34px, 5.4vw, 58px);
+    max-width: 15ch;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rise .7s ease-out .05s forwards;
+  }
+  .hero-sub{
+    margin-top: 18px;
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rise .7s ease-out .18s forwards;
+  }
+  .hero-cta{
+    margin-top: 28px;
+    display:flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rise .7s ease-out .3s forwards;
+  }
+  .btn{
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-decoration:none;
+    padding: 11px 18px;
+    border-radius: 3px;
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+  }
+  .btn-primary{ background: var(--accent); color: #FFFDF8; }
+  .btn-primary:hover{ background: var(--accent-strong); }
+  .btn-ghost{ border: 1px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover{ border-color: var(--accent); color: var(--accent); }
+
+  .hero-plate{
+    aspect-ratio: 1 / 1.1;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity: 0;
+    animation: fade .9s ease-out .2s forwards;
+  }
+  .hero-plate svg{ width: 62%; height: 62%; }
+
+  @keyframes rise{ to{ opacity:1; transform:none; } }
+  @keyframes fade{ to{ opacity:1; } }
+  @media (prefers-reduced-motion: reduce){
+    .hero h1, .hero-sub, .hero-cta, .hero-plate{ animation: none !important; opacity:1 !important; transform:none !important; }
+  }
+
+  /* ---------- about ---------- */
+  .section{ padding-block: clamp(48px, 7vw, 84px); border-bottom: 1px solid var(--line); }
+  .section-head{ display:flex; align-items:baseline; gap: 14px; margin-bottom: clamp(24px, 4vw, 40px); }
+  .section-head h2{ font-size: clamp(24px, 3vw, 32px); }
+  .about-grid{
+    display:grid;
+    grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+    gap: clamp(28px, 5vw, 72px);
+  }
+  .about-copy p{ font-size: 16.5px; color: var(--ink-soft); }
+  .about-copy strong{ color: var(--ink); font-weight: 600; }
+  .tag-list{ list-style:none; margin: 4px 0 0; padding:0; display:flex; flex-direction:column; gap: 10px; }
+  .tag-list li{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .about-label{ font-family: var(--mono); font-size: 12px; letter-spacing:.08em; text-transform:uppercase; color: var(--ink-faint); margin-bottom: 10px; }
+
+  /* ---------- projects grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 22px;
+  }
+  .card{
+    display:flex;
+    flex-direction:column;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    overflow:hidden;
+    text-decoration:none;
+    color: inherit;
+    transition: border-color .15s, transform .15s;
+  }
+  .card:hover{ border-color: var(--accent); transform: translateY(-2px); }
+  .card-plate{
+    aspect-ratio: 16/10;
+    background: var(--surface-2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-plate svg{ width: 46%; height:46%; }
+  .card-body{ padding: 18px 20px 20px; display:flex; flex-direction:column; gap: 8px; flex:1; }
+  .card-num{ font-family: var(--mono); font-size: 11.5px; color: var(--accent); letter-spacing:.06em; }
+  .card-title{ font-family: var(--display); font-size: 20px; font-weight:500; }
+  .card-sub{ font-size: 13.5px; color: var(--ink-soft); flex:1; }
+  .card-meta{ font-family: var(--mono); font-size: 11px; color: var(--ink-faint); text-transform:uppercase; letter-spacing:.04em; padding-top: 8px; border-top: 1px solid var(--line); }
+
+  /* ---------- narrative design ---------- */
+  .nd-intro{ max-width: 68ch; color: var(--ink-soft); margin-bottom: 8px; }
+  .nd-meta{ font-family: var(--mono); font-size: 12px; color: var(--ink-faint); margin-bottom: 28px; }
+  .filmstrip{
+    display:flex; gap: 14px; overflow-x: auto; padding-bottom: 14px; margin-bottom: 8px;
+    scrollbar-color: var(--line) transparent;
+  }
+  .filmstrip figure{ margin:0; flex: 0 0 auto; }
+  .filmstrip img{
+    display:block; height: 200px; width:auto; border-radius: 4px; border:1px solid var(--line);
+    background: var(--surface);
+  }
+  .filmstrip figcaption{ font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); margin-top: 6px; }
+  .nd-quote{
+    border-left: 2px solid var(--accent); padding-left: 18px; margin-top: 26px;
+    font-family: var(--display); font-style: italic; font-size: 19px; max-width: 56ch;
+  }
+  .nd-quote cite{ display:block; font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--ink-faint); margin-top: 8px; text-transform:uppercase; letter-spacing:.06em; }
+
+  /* ---------- illustrations ---------- */
+  .illus-intro{ max-width: 62ch; color: var(--ink-soft); margin-bottom: 28px; }
+  .illus-grid{ column-count: 3; column-gap: 18px; }
+  .illus-tile{
+    break-inside: avoid;
+    margin-bottom: 18px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .illus-tile img{ display:block; width:100%; }
+  .illus-plate{ display:flex; align-items:center; justify-content:center; background: var(--surface-2); }
+  .illus-plate svg{ width: 44%; }
+  .illus-cap{ font-family: var(--mono); font-size: 11px; color: var(--ink-faint); padding: 9px 12px; border-top: 1px solid var(--line); }
+  @media (max-width: 760px){ .illus-grid{ column-count: 2; } }
+  @media (max-width: 480px){ .illus-grid{ column-count: 2; column-gap: 10px; } .illus-tile{ margin-bottom: 10px; } }
+
+  /* ---------- contact ---------- */
+  .contact-row{ display:flex; flex-wrap:wrap; gap: 40px; justify-content: space-between; align-items:flex-end; }
+  .contact-email{ font-family: var(--display); font-style: italic; font-size: clamp(24px, 4vw, 36px); text-decoration:none; border-bottom: 1px solid var(--accent); }
+  .contact-note{ color: var(--ink-soft); max-width: 34ch; font-size: 14.5px; }
+  .footer{ padding-block: 28px; }
+  .footer-inner{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); }
+
+  @media (max-width: 720px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .hero-plate{ max-width: 220px; }
+    .about-grid{ grid-template-columns: 1fr; }
+    .contact-row{ align-items:flex-start; }
+  }
+
+  /* ---------- case (project detail) ---------- */
+  .case-hero{ padding-block: clamp(40px,7vw,72px) clamp(24px,4vw,40px); }
+  .case-back{
+    font-family: var(--mono); font-size: 12.5px; text-decoration:none; color: var(--ink-soft);
+    display:inline-flex; align-items:center; gap:6px; margin-bottom: 22px;
+  }
+  .case-back:hover{ color: var(--accent); }
+  .case-num{ font-family: var(--mono); color: var(--accent); font-size: 13px; letter-spacing:.06em; margin-bottom: 10px; }
+  .case-title{ font-size: clamp(30px,5vw,50px); max-width: 20ch; }
+  .case-sub{ font-family: var(--display); font-style: italic; font-size: clamp(17px,2.4vw,21px); color: var(--ink-soft); margin-top: 12px; max-width: 46ch; }
+
+  .case-meta{
+    display:flex; flex-wrap:wrap; gap: 8px 28px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12px; color: var(--ink-soft);
+  }
+  .case-meta b{ color: var(--ink); font-weight:500; }
+
+  .case-pitch{
+    margin-top: 22px;
+    padding: 16px 20px;
+    border-left: 2px solid var(--accent);
+    background: var(--surface);
+    font-size: 16.5px;
+    max-width: 56ch;
+  }
+  .case-pitch b{
+    font-family: var(--mono); font-size: 11px; letter-spacing:.08em; text-transform:uppercase;
+    color: var(--accent); display:block; margin-bottom: 6px; font-weight:500;
+  }
+
+  .case-intro{ display:grid; grid-template-columns: minmax(0,240px) minmax(0,1fr); gap: clamp(24px,4vw,48px); padding-block: clamp(32px,5vw,48px); }
+  .case-cover{ aspect-ratio: 1/1; background: var(--surface); border:1px solid var(--line); border-radius:4px; display:flex; align-items:center; justify-content:center; }
+  .case-cover svg{ width:58%; height:58%; }
+
+  .case-body{ padding-block: 6px 64px; }
+  .case-sec{ padding-block: 30px; border-top: 1px solid var(--line); }
+  .case-sec:first-child{ border-top:none; }
+  .case-sec h3{ font-size: 20px; margin-bottom: 14px; }
+  .case-sec p{ color: var(--ink-soft); }
+  .case-sec ul{ color: var(--ink-soft); padding-left: 1.15em; margin: 0 0 1em; }
+  .case-sec li{ margin-bottom: 6px; }
+  .case-sec li:last-child{ margin-bottom:0; }
+
+  .split{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,280px); gap: clamp(24px,4vw,48px); align-items:start; }
+  .split-plate{ aspect-ratio: 4/5; background: var(--surface); border:1px solid var(--line); border-radius:4px; display:flex; align-items:center; justify-content:center; }
+  .split-plate svg{ width:56%; height:56%; }
+  @media (max-width: 760px){ .split{ grid-template-columns:1fr; } .case-intro{ grid-template-columns:1fr; } .case-cover{ max-width:220px; } }
+
+  .case-video{ width:100%; max-width:560px; border-radius:4px; border:1px solid var(--line); background:#000; display:block; }
+  .case-video-cap{ font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-top:10px; }
+
+  .insight{
+    border-left: 2px solid var(--accent);
+    padding-left: 18px;
+    margin: 26px 0;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .case-nextprev{ display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; padding-top: 30px; border-top:1px solid var(--line); }
+  .case-nextprev a{ font-family:var(--mono); font-size:12.5px; text-decoration:none; color:var(--ink-soft); }
+  .case-nextprev a:hover{ color:var(--accent); }
+</style><style>
+:root { scroll-padding-top: 100px; }
+:root:not([data-theme="dark"]) { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.hero h1 { font-size:clamp(40px,6vw,76px); max-width:18ch; line-height:1.05; letter-spacing:-.035em; margin-top:16px; }
+.hero-plate { aspect-ratio:4/5; overflow:hidden; border-radius:6px; }
+.hero-plate img { width:100%; height:100%; object-fit:cover; }
+.hero-plate img.portrait-line { object-fit:contain; padding:6%; box-sizing:border-box; }
+/* line portrait: black lines turn light in dark mode */
+:root[data-theme="dark"] .portrait-line { filter: invert(1) brightness(.9); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .portrait-line { filter: invert(1) brightness(.9); } }
+.grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; }
+.card { border:none; background:transparent; border-radius:0; }
+.card-plate { border-radius:6px; overflow:hidden; }
+.card-body { padding:18px 0 24px; }
+.card-title { font-size:28px; }
+.card-sub { font-size:16px; }
+#contact { padding-block:clamp(56px,9vw,100px); background:var(--surface-2); }
+.contact-heading { font-size:clamp(36px,5vw,64px); max-width:18ch; margin-block:16px 24px; }
+.contact-description { max-width:50ch; color:var(--ink-soft); font-size:18px; }
+.contact-actions { display:flex; flex-wrap:wrap; gap:16px; margin-top:28px; }
+:focus-visible { outline:2px solid var(--accent-strong); outline-offset:4px; }
+.btn-primary { background:var(--accent-strong); color:var(--bg); }
+.btn-primary:hover { background:var(--ink); color:var(--bg); }
+.filmstrip a { display:block; }
+@media(max-width:720px){ .grid{grid-template-columns:1fr;} .header-inner{flex-wrap:wrap;} .nav{order:3;width:100%;justify-content:space-between;} .hero-plate{max-width:340px;width:100%;aspect-ratio:1/1;margin-inline:auto;} }
+@media(prefers-reduced-motion:reduce){ .card{transition:none;} }
+</style></head><body>
+
+
+
+
+<header class="header">
+<div class="container header-inner">
+<a aria-label="Joudi — home" class="logo" href="#"><img alt="Joudi جودي" class="logo-img" src="img/logo.png"/></a>
+<nav class="nav"><a href="#projects">Work</a><a href="#about">About</a><a href="#narrative-design">Creative</a><a href="#contact">Contact</a></nav>
+<button aria-label="Toggle color theme" class="theme-toggle" id="themeToggle" type="button">☾ / ☀</button>
+</div>
+</header>
+<div id="home">
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">Interaction Designer &amp; UX Researcher</div><h1>Researching people. Designing meaningful experiences.</h1>
+<p class="hero-sub">I'm Joudi, an interaction designer based in Malmö. I explore human behaviour through research, creative technology and storytelling to design meaningful experiences.</p>
+<div class="hero-cta">
+<a class="btn btn-primary" href="#projects">View case studies</a>
+<a class="btn btn-ghost" href="#contact">Get in touch</a>
+</div>
+</div>
+<div class="hero-plate"><img alt="A single-line drawn self-portrait of Joudi, with curly hair." class="portrait-line" src="img/portrait-line.png"/></div>
+</div>
+</section>
+
+<section class="section" id="projects">
+<div class="container">
+<div class="section-head">
+<h2>Selected work</h2>
+</div>
+<div class="grid">
+
+
+
+
+
+
+
+<a class="card" href="#teaching-ai-to-teach">
+<div class="card-plate" style="position:relative;overflow:hidden;">
+<img alt="Illustration from the thesis exhibition poster: a student and a friendly AI robot at a desk with a reflections journal." loading="lazy" src="img/tt-00-cover.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;"/>
+</div>
+<div class="card-body">
+<div class="card-num">Case 01</div>
+<div class="card-title">Teaching AI to Teach</div>
+<p class="card-sub">Bachelor's thesis — designing GenAI interactions that support reflective learning.</p>
+<div class="card-meta">Individual · Bachelor's Thesis · 2026</div>
+</div>
+</a><a class="card" href="#library-codesign">
+<div class="card-plate" style="position:relative;overflow:hidden;">
+<img alt="A 'Barnens Favoriter' display stand in the library, holding children's favourite books with hand-written recommendation cards." loading="lazy" src="img/lib-12-favorites-display.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;"/>
+</div>
+<div class="card-body">
+<div class="card-num">Case 02</div>
+<div class="card-title">Library Co-Design for Children</div>
+<p class="card-sub">Participatory workshops giving children real influence over library services.</p>
+<div class="card-meta">Group · Bachelor IxD · Malmö University</div>
+</div>
+</a><a class="card" href="#reel-emotions">
+<div class="card-plate" style="position:relative;overflow:hidden;">
+<img alt="The physical reflective journal handed to participants as a cultural probe, open to show the printed emotion wheel." loading="lazy" src="img/re-03-journal.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;"/>
+</div>
+<div class="card-body">
+<div class="card-num">Case 03</div>
+<div class="card-title">Reel Emotions</div>
+<p class="card-sub">A reflective journal for the emotional aftermath of short-form video scrolling.</p>
+<div class="card-meta">Individual · Bachelor IxD</div>
+</div>
+</a><a class="card" href="#heartvibes">
+<div class="card-plate" style="position:relative;overflow:hidden;">
+<img alt="Two hands, each holding a heartbeat-sharing device against their chest, with red and teal heartbeat waveforms overlaid." loading="lazy" src="img/hv-01-cover.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;"/>
+</div>
+<div class="card-body">
+<div class="card-num">Case 04</div>
+<div class="card-title">HeartVibes</div>
+<p class="card-sub">A wearable that shares a heartbeat between partners in long-distance relationships.</p>
+<div class="card-meta">Individual · Bachelor IxD · 2024</div>
+</div>
+</a><a class="card" href="#screenless-navigation">
+<div class="card-plate" style="position:relative;overflow:hidden;">
+<img alt="A hand holding the screenless navigation prototype outdoors: a round black device with a glowing LED ring." loading="lazy" src="img/sn-00-cover.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;"/>
+</div>
+<div class="card-body">
+<div class="card-num">Case 05</div>
+<div class="card-title">Screenless Navigation for Tourists</div>
+<p class="card-sub">A light-and-haptic wayfinding object for exploring a city without a screen.</p>
+<div class="card-meta">Group · Bachelor IxD · Malmö University</div>
+</div>
+</a><a class="card" href="#echoease">
+<div class="card-plate" style="position:relative;overflow:hidden;">
+<img alt="Two hands gently pressing the soft blue EchoEase fidget on a dark table." loading="lazy" src="img/ee-00-cover.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;"/>
+</div>
+<div class="card-body">
+<div class="card-num">Case 06</div>
+<div class="card-title">EchoEase</div>
+<p class="card-sub">A tangible fidget that turns restless movement into a calming soundscape.</p>
+<div class="card-meta">Group · Bachelor IxD · Malmö University</div>
+</div>
+</a><a class="card" href="#smell-week">
+<div class="card-plate" style="position:relative;overflow:hidden;">
+<img alt="A candlelit table staged like a half-cleared estate sale, set with scented props for the escape room's final sequence." loading="lazy" src="img/sw-01-cover.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;"/>
+</div>
+<div class="card-body">
+<div class="card-num">Case 07</div>
+<div class="card-title">Smellscape</div>
+<p class="card-sub">A puzzle sequence solved by scent, staged as a candlelit escape room.</p>
+<div class="card-meta">Group · Studio coursework · Malmö University</div>
+</div>
+</a></div>
+</div>
+</section><section class="section" id="about">
+<div class="container about-grid">
+<div class="about-copy">
+<div class="eyebrow">About</div><h2 style="margin-top:14px">Designing less, so people notice more.</h2>
+<p style="margin-top:14px; font-family:var(--display); font-size:22px; color:var(--ink); font-weight:500;">Most of my projects start from the same question: what happens when an interaction stops trying to optimize you?</p>
+<p>Across the case studies here — a screenless way to find your way through a city, a wearable that shares a heartbeat, a fidget object that turns restlessness into sound, a tool for the minutes after a doomscroll, and a library redesigned <strong>with</strong> eight-year-olds instead of <strong>for</strong> them — the throughline is the same: slow the interaction down enough that a person can notice something real.</p>
+<p>I work through <strong>Research through Design</strong> — interviews and observation first, rough physical prototypes early, and a lot of willingness to throw the first idea away. I hold a bachelor's degree in Interaction Design from Malmö University, where my thesis looked at how generative AI tools can be designed to support reflective learning in design education, rather than quietly shortcut it.</p>
+<p>My practice extends beyond interaction design into <strong>storytelling, digital communication, and visual arts</strong>. I explore how narratives, language, and visual expression can shape the way people experience, understand, and connect with digital environments. These interests complement my research-driven approach to design, allowing me to bring both analytical thinking and creative exploration into my work.</p>
+</div>
+<div>
+<div class="about-label">Ways I work</div>
+<ul class="tag-list">
+<li>Research through Design</li>
+<li>User interviews, observation &amp; co-design</li>
+<li>Rapid physical prototyping — ESP8266, Puck.js, Bangle.js</li>
+<li>Facilitation &amp; participatory workshops</li>
+<li>Figma &amp; interactive prototyping</li>
+<li>Narrative &amp; speculative design</li>
+<li>Illustration</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section" id="narrative-design">
+<div class="container">
+<div class="section-head"><h2>Narrative Design</h2></div>
+<p class="nd-intro">Narrative design asks a different question than interaction design: not just what a message is, but how the telling of it — pacing, style, point of view — shapes what someone feels. This wordless 2D storyboard builds on the same research behind <a href="#reel-emotions" style="color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent);">Reel Emotions</a>, but tells it purely through image: a short film about how short-form video scrolling lets emotion pile up unspoken, frame by frame, until it can't be ignored.</p>
+<p class="nd-meta">2D animated short (storyboard stage) — individual project, narrative design coursework, Malmö University</p>
+<div class="filmstrip">
+<figure><a aria-label="Open full-size image: Storyboard frame: the character waves hello, introducing the story." href="img/nd-01.jpg" rel="noopener" target="_blank"><img alt="Storyboard frame: the character waves hello, introducing the story." loading="lazy" src="img/nd-01.jpg"/></a><figcaption>01 — open</figcaption></figure>
+<figure><a aria-label="Open full-size image: Storyboard frame: the character sits scrolling on his phone." href="img/nd-02.jpg" rel="noopener" target="_blank"><img alt="Storyboard frame: the character sits scrolling on his phone." loading="lazy" src="img/nd-02.jpg"/></a><figcaption>05 — scrolling begins</figcaption></figure>
+<figure><a aria-label="Open full-size image: Storyboard frame: close-up of a reels feed with likes and a follow button." href="img/nd-03.jpg" rel="noopener" target="_blank"><img alt="Storyboard frame: close-up of a reels feed with likes and a follow button." loading="lazy" src="img/nd-03.jpg"/></a><figcaption>10 — the feed</figcaption></figure>
+<figure><a aria-label="Open full-size image: Storyboard frame: the character looks on, a second sad figure appears beside him." href="img/nd-04.jpg" rel="noopener" target="_blank"><img alt="Storyboard frame: the character looks on, a second sad figure appears beside him." loading="lazy" src="img/nd-04.jpg"/></a><figcaption>15 — a feeling appears</figcaption></figure>
+<figure><a aria-label="Open full-size image: Storyboard frame: close-up of the character's face, eyes closed." href="img/nd-05.jpg" rel="noopener" target="_blank"><img alt="Storyboard frame: close-up of the character's face, eyes closed." loading="lazy" src="img/nd-05.jpg"/></a><figcaption>20 — turning inward</figcaption></figure>
+<figure><a aria-label="Open full-size image: Storyboard frame: the character imagines pushing a sad, tangled figure on a swing." href="img/nd-06.jpg" rel="noopener" target="_blank"><img alt="Storyboard frame: the character imagines pushing a sad, tangled figure on a swing." loading="lazy" src="img/nd-06.jpg"/></a><figcaption>25 — the feeling, given a body</figcaption></figure>
+<figure><a aria-label="Open full-size image: Storyboard frame: the character faces a large blank thought bubble." href="img/nd-07.jpg" rel="noopener" target="_blank"><img alt="Storyboard frame: the character faces a large blank thought bubble." loading="lazy" src="img/nd-07.jpg"/></a><figcaption>28 — left with it</figcaption></figure>
+</div>
+<p class="nd-quote">For me, narrative design means consciously shaping how a message is experienced — through structure, pacing, and visual expression — rather than simply explaining it in words.<cite>From my project reflection</cite></p>
+</div>
+</section>
+<section class="section" id="communication-strategy">
+<div class="container">
+<div class="section-head"><h2>Communication Strategy</h2></div>
+<p class="nd-intro">Alongside interaction design, I've also worked on the communication side of a brand: researching an audience, structuring a message, and planning how it reaches people. For a course in digital media writing &amp; publishing, our group of six built a full digital communication strategy for CKS Malmö, a small ceramics-kiln service and supply company — from audience and platform research through to a four-week Instagram campaign plan.</p>
+<p class="nd-meta">Digital communication strategy &amp; campaign plan — group project (6), writing &amp; publishing in digital media, Malmö University</p>
+<div class="filmstrip">
+<figure><a aria-label="Open full-size image: SWOT analysis for CKS Malmö: strengths include knowledge, quality, accessibility and trust; weaknesses include an absent lead and heavy administrative load." href="img/cks-01-swot.jpg" rel="noopener" target="_blank"><img alt="SWOT analysis for CKS Malmö: strengths include knowledge, quality, accessibility and trust; weaknesses include an absent lead and heavy administrative load." loading="lazy" src="img/cks-01-swot.jpg"/></a><figcaption>SWOT analysis</figcaption></figure>
+<figure><a aria-label="Open full-size image: Persona card for Sara Lindqvist, 34, who runs a ceramics studio in Malmö and discovers new suppliers mainly through Instagram." href="img/cks-02-persona.jpg" rel="noopener" target="_blank"><img alt="Persona card for Sara Lindqvist, 34, who runs a ceramics studio in Malmö and discovers new suppliers mainly through Instagram." loading="lazy" src="img/cks-02-persona.jpg"/></a><figcaption>Target persona</figcaption></figure>
+<figure><a aria-label="Open full-size image: Analysis of CKS Malmö's existing Instagram presence, shown across four post mockups." href="img/cks-03-instagram-analysis.jpg" rel="noopener" target="_blank"><img alt="Analysis of CKS Malmö's existing Instagram presence, shown across four post mockups." loading="lazy" src="img/cks-03-instagram-analysis.jpg"/></a><figcaption>Platform analysis</figcaption></figure>
+<figure><a aria-label="Open full-size image: A mood board of ceramics and pottery Instagram accounts used as visual inspiration for the campaign's tone." href="img/cks-05-inspiration.jpg" rel="noopener" target="_blank"><img alt="A mood board of ceramics and pottery Instagram accounts used as visual inspiration for the campaign's tone." loading="lazy" src="img/cks-05-inspiration.jpg"/></a><figcaption>Visual inspiration</figcaption></figure>
+<figure><a aria-label="Open full-size image: Two example campaign posts: a kiln product announcement and a kiln-maintenance service reminder, rewritten to be more descriptive and sales-oriented." href="img/cks-04-campaign-examples.jpg" rel="noopener" target="_blank"><img alt="Two example campaign posts: a kiln product announcement and a kiln-maintenance service reminder, rewritten to be more descriptive and sales-oriented." loading="lazy" src="img/cks-04-campaign-examples.jpg"/></a><figcaption>Campaign content</figcaption></figure>
+<figure><a aria-label="Open full-size image: A four-week Instagram content plan, with a distinct focus and set of post types for each week." href="img/cks-06-timeline.jpg" rel="noopener" target="_blank"><img alt="A four-week Instagram content plan, with a distinct focus and set of post types for each week." loading="lazy" src="img/cks-06-timeline.jpg"/></a><figcaption>Four-week plan</figcaption></figure>
+</div>
+<p class="nd-quote">A clear, well-structured communication plan can ease the administrative load on a small business, while increasing both its visibility and its sales.<cite>From the strategy's opportunities analysis</cite></p>
+</div>
+</section>
+<section class="section" id="illustrations">
+<div class="container">
+<div class="section-head"><h2>Illustration</h2></div>
+<p class="illus-intro">Alongside interaction design, I draw narrative-driven pieces that explore emotion, symbolism and human experience.</p>
+<div class="illus-grid">
+<div class="illus-tile"><img alt="Painting of a woman crowned with pink and purple roses and green snakes, in the spirit of Medusa." loading="lazy" src="img/illus-01-medusa.jpg"/></div>
+<div class="illus-tile"><img alt="Painting on canvas of a dark-haired woman with a gold-leaf halo and a symbol on her forehead, against a red background." loading="lazy" src="img/illus-02-gold-halo.jpg"/></div>
+<div class="illus-tile"><img alt="Painting of two women, one dark-haired and one red-haired, holding a glowing golden orb between them." loading="lazy" src="img/illus-03-two-women.jpg"/></div>
+<div class="illus-tile"><img alt="Painted portrait of a woman with a Taurus symbol on her forehead, framed by a glowing pink halo." loading="lazy" src="img/illus-04-taurus.jpg"/></div>
+<div class="illus-tile"><img alt="Painted portrait of a woman looking over her shoulder, with a triple-moon symbol and runes on her arm." loading="lazy" src="img/illus-05-moon-tattoo.jpg"/></div>
+<div class="illus-tile"><img alt="Textured painting on canvas of a red-haired figure raising a golden sun, surrounded by pink and blue waves of colour." loading="lazy" src="img/illus-06-golden-figure.jpg"/></div>
+<div class="illus-tile"><img alt="Watercolour portrait of a woman with bold blue eyeliner and glossy red lips, wrapped in pink fabric." loading="lazy" src="img/illus-07-pink-portrait.jpg"/></div>
+<div class="illus-tile"><img alt="Graphite drawing of a woman with swept-back hair, looking down at the viewer." loading="lazy" src="img/illus-08-graphite.jpg"/></div>
+<div class="illus-tile"><img alt="Watercolour of a dark-haired woman in a lilac top, wearing a glittering gold crown and jewellery." loading="lazy" src="img/illus-09-gold-crown.jpg"/></div>
+<div class="illus-tile"><img alt="Watercolour portrait of a winking woman, with pink and blue paint dripping down from her neck." loading="lazy" src="img/illus-10-watercolor-drip.jpg"/></div>
+<div class="illus-tile"><img alt="Pencil portrait of a woman looking over her shoulder, drawn on lined notebook paper." loading="lazy" src="img/illus-11-pencil-lined.jpg"/></div>
+<div class="illus-tile"><img alt="Soft watercolour portrait of a woman with long, light hair." loading="lazy" src="img/illus-12-watercolor-portrait.jpg"/></div></div>
+</div>
+</section>
+<section class="section" id="contact" style="border-bottom:none;"><div class="container"><div class="eyebrow">Get in touch</div><h2 class="contact-heading">Let's create something meaningful.</h2><p class="contact-description">I'm open to opportunities in UX research, interaction design, creative technology and digital communication. Based in Malmö, Sweden.</p><div class="contact-actions"><a class="btn btn-primary" href="mailto:joudi.mu2@gmail.com">Email me</a><a class="btn btn-ghost" href="mailto:joudi.mu2@gmail.com?subject=CV%20request">Request my CV</a></div></div></section>
+<footer class="footer">
+<div class="container footer-inner">
+<span>Joudi — Interaction Design, Malmö University</span>
+<span>Portfolio · Selected work</span>
+</div>
+</footer>
+</div>
+<div id="cases">
+<!-- ============ CASE 01 — Screenless Navigation ============ -->
+<article class="case" hidden="" id="case-screenless-navigation">
+<div class="container">
+<div class="case-hero">
+<a class="case-back" href="#projects">← Back to case studies</a>
+<div class="case-num">Case 05 / 07</div>
+<h1 class="case-title">Screenless Navigation for Tourists</h1>
+<p class="case-sub">Reducing distraction and supporting exploration beyond the screen.</p>
+<div class="case-meta">
+<span><b>Role</b> — Research, concept, prototyping, testing</span>
+<span><b>Team</b> — Group project</span>
+<span><b>Context</b> — Bachelor Interaction Design, Malmö University</span>
+</div>
+<p class="case-pitch"><b>In short</b>A screenless, light-based wayfinding device that lets tourists navigate a city with their eyes up, not down.</p>
+</div>
+<div class="case-intro">
+<div class="case-cover" style="position:relative;overflow:hidden;">
+<img alt="A hand holding the screenless navigation prototype outdoors: a round black device with a glowing LED ring." loading="lazy" src="img/sn-00-cover.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;"/>
+</div>
+<div>
+<p>Screenless Navigation for Tourists is a speculative interaction design project exploring how tourists can navigate unfamiliar cities without being absorbed by screens. It challenges screen-based navigation apps and investigates how direction, proximity, and points of interest could be communicated through a physical, screenless device using light and haptic feedback.</p>
+<p>The goal was not to replace existing maps, but to explore alternative, less distracting ways of navigating while staying present in the environment.</p>
+</div>
+</div>
+<div class="case-body">
+<div class="case-sec">
+<h3>The problem</h3>
+<p>Digital navigation apps are extremely effective at getting people from A to B, but they come at a cost: they pull attention away from the environment and into the screen. For tourists especially, this often means spending more time looking down at a phone than looking at the city they came to experience.</p>
+<p>From our initial interviews, many people described feeling stressed or overly fixated on "following the route." This limited spontaneous exploration and interrupted social interaction, especially when traveling in groups. Audio navigation exists, but most people rarely use it while walking — it feels disruptive, socially awkward, or incompatible with music and ambient sound.</p>
+<p>This revealed a broader tension: navigation tools optimize efficiency, often at the expense of presence and experience.</p>
+</div>
+<div class="case-sec">
+<h3>The goal</h3>
+<p>How might we help tourists navigate unfamiliar cities without relying on screens, so they can stay present and engaged with their surroundings?</p>
+<ul>
+<li>Reduce reliance on screens</li>
+<li>Minimize distraction and cognitive load</li>
+<li>Support exploration rather than rigid route-following</li>
+<li>Communicate direction and proximity subtly, without commands</li>
+</ul>
+</div>
+<div class="case-sec">
+<h3>My role</h3>
+<ul>
+<li>Planning and conducting user research and interviews</li>
+<li>Synthesizing insights about tourists' navigation behaviors and frustrations</li>
+<li>Contributing to concept development and design direction</li>
+<li>Building and refining the physical prototype</li>
+<li>Participating in user testing, observation, and analysis</li>
+</ul>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Research &amp; key findings</h3>
+<ul>
+<li>Most people rely heavily on visual maps when walking</li>
+<li>Audio navigation is rarely used on foot and often felt disruptive</li>
+<li>Navigation apps were frequently described as distracting or stressful</li>
+<li>Tourists want to explore, but end up strictly following one route</li>
+<li>In groups, one person becomes "the navigator" while others disengage</li>
+</ul>
+<p class="insight">Navigation apps don't just guide movement — they shape behavior, turning the city into a problem to solve rather than a place to experience.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="An unfolded paper tourist map of Malmö, the kind of navigation tool explored in our research." loading="lazy" src="img/sn-01-tourist-map.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="case-sec">
+<h3>Design explorations</h3>
+<p>We sketched multiple concepts, storyboards, and forms of feedback — light, vibration, spatial cues — testing how much information was actually needed to feel oriented. We explored combining the qualities of a compass with digital location awareness, and designing for an "exploration mode" rather than strict point-to-point navigation. The project gradually converged on a small, handheld, screenless object guiding users through subtle cues rather than explicit instructions.</p>
+<div class="filmstrip">
+<figure><a aria-label="Open full-size image: Sketchbook page exploring a round device with coloured lights for different place types and an LED that points toward a destination." href="img/sn-02-sketch-concept.jpg" rel="noopener" target="_blank"><img alt="Sketchbook page exploring a round device with coloured lights for different place types and an LED that points toward a destination." loading="lazy" src="img/sn-02-sketch-concept.jpg"/></a><figcaption>Concept sketches</figcaption></figure>
+<figure><a aria-label="Open full-size image: Sketch of an LED ring where each colour stands for a type of place, with the light growing larger as you get closer." href="img/sn-03-sketch-ring.jpg" rel="noopener" target="_blank"><img alt="Sketch of an LED ring where each colour stands for a type of place, with the light growing larger as you get closer." loading="lazy" src="img/sn-03-sketch-ring.jpg"/></a><figcaption>The LED ring idea</figcaption></figure>
+<figure><a aria-label="Open full-size image: Colour swatches mapping place types: buildings, food, water and parks." href="img/sn-04-colour-codes.jpg" rel="noopener" target="_blank"><img alt="Colour swatches mapping place types: buildings, food, water and parks." loading="lazy" src="img/sn-04-colour-codes.jpg"/></a><figcaption>Colour codes</figcaption></figure>
+<figure><a aria-label="Open full-size image: Sketch of the device's form and size, with lights showing distance and an option for haptic feedback." href="img/sn-06-sketch-form.jpg" rel="noopener" target="_blank"><img alt="Sketch of the device's form and size, with lights showing distance and an option for haptic feedback." loading="lazy" src="img/sn-06-sketch-form.jpg"/></a><figcaption>Form &amp; size</figcaption></figure>
+</div>
+</div>
+<div class="split case-sec">
+<div>
+<h3>The final concept</h3>
+<p>The final concept is a screenless, compass-like navigation device for tourists who want to explore a city without constantly checking their phone. Instead of showing a map, it uses:</p>
+<ul>
+<li><strong>Light (LED ring)</strong> to indicate direction and proximity</li>
+<li><strong>Color</strong> to represent different types of places — water, parks, food, landmarks</li>
+<li><strong>Intensity and size of light</strong> to suggest distance to a location</li>
+<li><strong>Haptic feedback</strong> (optional) to reduce the need to look down at all</li>
+</ul>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;background:#fff;">
+<img alt="Three drawn light rings showing how a coloured segment of the LED ring points toward a destination." loading="lazy" src="img/sn-05-light-direction.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%;box-sizing:border-box;"/>
+</div>
+</div>
+<div class="case-sec">
+<iframe allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="case-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/2j4tro72d44?rel=0" style="max-width:300px; aspect-ratio:9/16; height:auto; margin:0 auto;" title="Screenless Navigation for Tourists — prototype video"></iframe>
+<p class="case-video-cap" style="text-align:center;">The screenless navigation prototype in action. <a href="https://youtube.com/shorts/2j4tro72d44" rel="noopener" target="_blank">Watch on YouTube →</a></p>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Prototyping &amp; testing</h3>
+<p>We built a high-fidelity prototype using an ESP8266 microcontroller, a NeoPixel LED ring, WLED software, and a custom-made casing in wood and cardboard. We tested it in a real urban environment, observing how often users looked at the device versus their surroundings, whether they understood the light and color feedback, and whether they felt freer to explore than with a phone.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="The open wooden casing of the prototype, with the ESP8266 microcontroller and wiring inside." loading="lazy" src="img/sn-08-casing-electronics.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="case-sec">
+<div class="filmstrip">
+<figure><a aria-label="Open full-size image: Two early cardboard casings on a table, used to test the size of the device." href="img/sn-10-cardboard-casing.jpg" rel="noopener" target="_blank"><img alt="Two early cardboard casings on a table, used to test the size of the device." loading="lazy" src="img/sn-10-cardboard-casing.jpg"/></a><figcaption>Cardboard casings</figcaption></figure>
+<figure><a aria-label="Open full-size image: The NeoPixel LED ring lit up and wired to the microcontroller during a first test." href="img/sn-09-led-test.jpg" rel="noopener" target="_blank"><img alt="The NeoPixel LED ring lit up and wired to the microcontroller during a first test." loading="lazy" src="img/sn-09-led-test.jpg"/></a><figcaption>First LED test</figcaption></figure>
+<figure><a aria-label="Open full-size image: Custom colour palettes set up in the WLED app to control the light patterns on the LED ring." href="img/sn-14-wled-presets.jpg" rel="noopener" target="_blank"><img alt="Custom colour palettes set up in the WLED app to control the light patterns on the LED ring." loading="lazy" src="img/sn-14-wled-presets.jpg"/></a><figcaption>Colour palettes in WLED</figcaption></figure>
+<figure><a aria-label="Open full-size image: Hands testing coloured light patterns on the LED ring fitted to a cardboard casing." href="img/sn-11-light-test.jpg" rel="noopener" target="_blank"><img alt="Hands testing coloured light patterns on the LED ring fitted to a cardboard casing." loading="lazy" src="img/sn-11-light-test.jpg"/></a><figcaption>Testing light patterns</figcaption></figure>
+<figure><a aria-label="Open full-size image: A participant walking along a street holding the prototype during user testing." href="img/sn-12-street-test.jpg" rel="noopener" target="_blank"><img alt="A participant walking along a street holding the prototype during user testing." loading="lazy" src="img/sn-12-street-test.jpg"/></a><figcaption>Testing in the city</figcaption></figure>
+<figure><a aria-label="Open full-size image: Two participants on a city street, one holding the prototype, during user testing." href="img/sn-13-group-test.jpg" rel="noopener" target="_blank"><img alt="Two participants on a city street, one holding the prototype, during user testing." loading="lazy" src="img/sn-13-group-test.jpg"/></a><figcaption>Navigating together</figcaption></figure>
+</div>
+</div>
+<div class="case-sec">
+<h3>Findings from testing</h3>
+<ul>
+<li>Users looked around more, and at the device less, than they would with a phone</li>
+<li>Changing light size and intensity helped communicate proximity</li>
+<li>The concept felt explorative rather than stressful</li>
+<li>Some users were initially confused by the color codes</li>
+<li>The device was perceived as a bit large — it should be smaller or wearable</li>
+<li>Several users suggested haptic feedback so they wouldn't need to look down at all</li>
+</ul>
+</div>
+<div class="case-sec">
+<h3>Key outcome</h3>
+<p>Navigation is not just about efficiency — it deeply shapes how people experience a place. Screen-based tools tend to prioritize optimization and control, while our prototype showed that more ambiguous, subtle guidance can support curiosity, presence, and exploration. It's possible to imagine navigation as a background activity rather than the main focus of attention.</p>
+</div>
+<div class="case-sec">
+<h3>What I learned</h3>
+<p>Translating something as abstract as "presence" into light and vibration pushed my research-and-prototyping skills further than any project before it — and left me much more interested in designing for less information, not more.</p>
+</div>
+<div class="case-nextprev"><a href="#heartvibes">← HeartVibes</a><a href="#echoease">EchoEase →</a></div>
+</div>
+</div>
+</article>
+<!-- ============ CASE 02 — HeartVibes ============ -->
+<article class="case" hidden="" id="case-heartvibes">
+<div class="container">
+<div class="case-hero">
+<a class="case-back" href="#projects">← Back to case studies</a>
+<div class="case-num">Case 04 / 07</div>
+<h1 class="case-title">HeartVibes</h1>
+<p class="case-sub">Designing subtle, intimate communication for long-distance relationships.</p>
+<div class="case-meta">
+<span><b>Role</b> — Research, concept, prototyping, testing</span>
+<span><b>Team</b> — Individual project</span>
+<span><b>Context</b> — Bachelor Interaction Design, 2024</span>
+</div>
+<p class="case-pitch"><b>In short</b>A wearable necklace that lets long-distance partners share a live heartbeat — presence without a screen or a message.</p>
+</div>
+<div class="case-intro">
+<div class="case-cover" style="position:relative;overflow:hidden;">
+<img alt="Two hands, each holding a heartbeat-sharing device against their chest, with red and teal heartbeat waveforms overlaid to show the live signal passing between them." loading="lazy" src="img/hv-01-cover.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+<div>
+<p>HeartVibes explores how couples in long-distance relationships can feel each other's presence through a discreet, embodied interaction. It investigates how tangible interfaces can augment existing communication tools, with a focus on intimacy, privacy, and everyday usability.</p>
+</div>
+</div>
+<div class="case-body">
+<div class="case-sec">
+<h3>The problem</h3>
+<p>Couples in long-distance relationships rely heavily on calls and messages, yet often miss physical presence and touch. Many forms of digital intimacy feel uncomfortable, unsafe, or too explicit due to privacy concerns and social context. Participants also described a lack of something tangible that could represent their partner's presence in everyday life — a gap between constant digital communication and the emotional need for physical closeness.</p>
+</div>
+<div class="case-sec">
+<h3>The goal</h3>
+<p>How might we support long-distance couples in feeling each other's presence in a way that is intimate, subtle, and socially comfortable? The aim was not to replace existing communication tools, but to augment them with a quiet, embodied form of connection.</p>
+</div>
+<div class="case-sec">
+<h3>My role</h3>
+<p>This was an individual project. I conducted the user interviews, developed the concepts, built the prototype, and carried out user testing and analysis.</p>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Research &amp; key insights</h3>
+<ul>
+<li>Existing digital intimacy often felt uncomfortable or risky due to privacy concerns</li>
+<li>Many participants missed having a physical reminder of their partner in daily life</li>
+<li>Constant notifications or vibrations were often described as stressful, not comforting</li>
+<li>Discretion mattered — participants wanted intimacy that wasn't awkward or exposing in shared spaces</li>
+</ul>
+<p class="insight">These insights shaped the focus on subtlety, privacy, and emotional comfort.</p>
+</div>
+<div aria-hidden="true" class="split-plate">
+<svg fill="none" viewbox="0 0 100 100"><circle cx="50" cy="50" fill="var(--accent)" r="10"></circle><circle cx="50" cy="50" r="22" stroke="var(--accent-wash)" stroke-width="6"></circle><circle cx="50" cy="50" r="34" stroke="var(--line)"></circle></svg>
+</div>
+</div>
+<div class="case-sec">
+<h3>Design explorations</h3>
+<p>Rather than jumping to one solution, I explored multiple forms of mediated touch:</p>
+<ul>
+<li><strong>Heartbeat necklace</strong> — sharing heartbeats through haptic feedback. Feedback: constant vibration could feel stressful or overwhelming.</li>
+<li><strong>Hand-shaped device</strong> — mapping touch between partners through a hand model. Feedback: felt awkward in shared spaces, risked being misunderstood.</li>
+<li><strong>Jumpsuit</strong> — full-body touch simulation using heat and vibration. Feedback: impractical, difficult sizing, inconvenient for everyday use.</li>
+</ul>
+<div class="filmstrip">
+<figure><a aria-label="Open full-size image: Handwritten sketch notes for the heartbeat necklace: sending heartbeat vibrations, a coded-number language, and send-back/stop-vibrate gestures." href="img/hv-02-necklace-sketch.jpg" rel="noopener" target="_blank"><img alt="Handwritten sketch notes for the heartbeat necklace: sending heartbeat vibrations, a coded-number language, and send-back/stop-vibrate gestures." loading="lazy" src="img/hv-02-necklace-sketch.jpg"/></a><figcaption>Heartbeat necklace</figcaption></figure>
+<figure><a aria-label="Open full-size image: Handwritten sketch notes and a pencil drawing for the hand-shaped device, mapping touch between partners." href="img/hv-03-hand-design.jpg" rel="noopener" target="_blank"><img alt="Handwritten sketch notes and a pencil drawing for the hand-shaped device, mapping touch between partners." loading="lazy" src="img/hv-03-hand-design.jpg"/></a><figcaption>Hand-shaped device</figcaption></figure>
+<figure><a aria-label="Open full-size image: Handwritten sketch notes for a full-body jumpsuit concept, inspired by hand-shaking, using sensors and vibration on the heart." href="img/hv-04-jumpsuit-design.jpg" rel="noopener" target="_blank"><img alt="Handwritten sketch notes for a full-body jumpsuit concept, inspired by hand-shaking, using sensors and vibration on the heart." loading="lazy" src="img/hv-04-jumpsuit-design.jpg"/></a><figcaption>Jumpsuit</figcaption></figure>
+</div>
+</div>
+<div class="split case-sec">
+<div>
+<h3>The final concept</h3>
+<p>A wearable necklace that shares partners' heartbeats through subtle haptic feedback, in real time. A second gesture lets one partner send a gentle "thinking of you" signal, inviting the other to share a heartbeat — discreet, personal, and about presence rather than explicit interaction.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="The 3D-printed necklace case for the heartbeat-sharing device, in blue, with its cord." loading="lazy" src="img/hv-07-bangle-case.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Prototyping &amp; testing</h3>
+<p>I built a functional prototype using Bangle.js and created different heartbeat patterns — slow, medium, fast — to simulate emotional states. Testing with users in long-distance relationships explored how the interaction felt emotionally and physically, whether the vibration read as comforting or intrusive, and how the object fit into everyday use. Testing refined the intensity and timing of the feedback.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="The Bangle.js smartwatch used to prototype and test the heartbeat vibration patterns." loading="lazy" src="img/hv-06-bangle-watch.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="case-sec">
+<h3>Key outcome</h3>
+<p>Small interaction details — vibration intensity, timing, activation — can shift an experience from comforting to stressful. Designing for intimacy isn't about adding more features; it's about carefully shaping when, how, and why an interaction happens.</p>
+</div>
+<div class="case-sec">
+<h3>What I learned</h3>
+<p>Designing for intimacy taught me how much weight small timing and intensity choices carry — and how fast user feedback can overturn an idea I was sure about.</p>
+</div>
+<div class="case-nextprev"><a href="#reel-emotions">← Reel Emotions</a><a href="#screenless-navigation">Screenless Navigation for Tourists →</a></div>
+</div>
+</div>
+</article>
+<!-- ============ CASE 03 — EchoEase ============ -->
+<article class="case" hidden="" id="case-echoease">
+<div class="container">
+<div class="case-hero">
+<a class="case-back" href="#projects">← Back to case studies</a>
+<div class="case-num">Case 06 / 07</div>
+<h1 class="case-title">EchoEase</h1>
+<p class="case-sub">Composing a soundscape through fidgeting.</p>
+<div class="case-meta">
+<span><b>Role</b> — Interaction design, research, testing</span>
+<span><b>Team</b> — Group project</span>
+<span><b>Context</b> — Bachelor Interaction Design, Malmö University</span>
+</div>
+<p class="case-pitch"><b>In short</b>A tangible fidget that turns restless hands into a calming soundscape, designed for therapy-like conversations.</p>
+</div>
+<div class="case-intro">
+<div class="case-cover" style="position:relative;overflow:hidden;background:#fff;">
+<img alt="The final EchoEase prototype: a soft, round, blue fidget made of PVA clay with a stretchy outer layer." loading="lazy" src="img/ee-03-final-prototype.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18%;box-sizing:border-box;"/>
+</div>
+<div>
+<p>EchoEase is a tangible, sound-based fidget device designed to support relaxation and emotional regulation in therapeutic contexts, exploring how tactile interaction and sound therapy can transform restless movement into a calming, expressive experience.</p>
+</div>
+</div>
+<div class="case-body">
+<div class="case-sec">
+<h3>The problem</h3>
+<p>Fidgeting is often seen as a distraction, yet research and clinical practice show it can support emotional regulation and focus, especially in stressful or therapeutic situations. Sound therapy is separately known to help create calm, reflective mental states — but the two are rarely combined into a single, embodied tool, and many therapeutic environments lack simple, non-verbal artifacts that support relaxation during conversation.</p>
+</div>
+<div class="case-sec">
+<h3>The goal</h3>
+<p>How might we design a tangible fidget that uses sound to support relaxation, focus, and emotional processing in therapy-like contexts — without demanding attention, but gently supporting the emotional atmosphere of a session?</p>
+</div>
+<div class="case-sec">
+<h3>My role</h3>
+<p>This was a group project. My role focused on interaction design, user testing, and concept development — shaping the interaction, mapping movement to sound, and evaluating how the artifact worked in a therapeutic setting.</p>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Research &amp; key insights</h3>
+<p>We interviewed a sound therapist and several psychologists, and ran pilot tests exploring how different sounds and materials were perceived.</p>
+<ul>
+<li>Fidgeting can help people regulate stress and focus in emotionally demanding situations</li>
+<li>Sound strongly influences mood, calmness, and attention</li>
+<li>Some sounds and materials felt soothing, others distracting or stressful</li>
+<li>The object should stay in the background and support conversation, not take it over</li>
+</ul>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="Participant observation: a participant holds the blue fidget while talking with a facilitator in a quiet meeting room. Faces are blacked out." loading="lazy" src="img/ee-01-observation.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="case-sec">
+<h3>Design explorations</h3>
+<p>We explored materials and forms with calming rather than stimulating tactile qualities, sound samples inspired by alpha-wave music, and ways of mapping movement to sound that felt responsive without being overwhelming. Early iterations showed that poorly matched sounds or overly reactive feedback quickly became distracting, which led us to simplify and soften the interaction.</p>
+<div class="filmstrip">
+<figure><a aria-label="Open full-size image: Sketch of a round fidget filled with beads around a Puck.js sensor, held in a hand, with notes on producing sound with frequencies." href="img/ee-05-sketch-puck.jpg" rel="noopener" target="_blank"><img alt="Sketch of a round fidget filled with beads around a Puck.js sensor, held in a hand, with notes on producing sound with frequencies." loading="lazy" src="img/ee-05-sketch-puck.jpg"/></a><figcaption>Early concept</figcaption></figure>
+<figure><a aria-label="Open full-size image: Whiteboard sketch of the system: a person fidgeting with the Puck.js, which sends movement to a laptop and plays sound through a speaker." href="img/ee-06-sketch-system.jpg" rel="noopener" target="_blank"><img alt="Whiteboard sketch of the system: a person fidgeting with the Puck.js, which sends movement to a laptop and plays sound through a speaker." loading="lazy" src="img/ee-06-sketch-system.jpg"/></a><figcaption>System sketch</figcaption></figure>
+<figure><a aria-label="Open full-size image: Pencil drawing of a wheel-shaped spinner with metal balls on its spokes." href="img/ee-07-sketch-spinner.jpg" rel="noopener" target="_blank"><img alt="Pencil drawing of a wheel-shaped spinner with metal balls on its spokes." loading="lazy" src="img/ee-07-sketch-spinner.jpg"/></a><figcaption>Spinner idea</figcaption></figure>
+<figure><a aria-label="Open full-size image: Pencil drawing of hands holding a round fidget with slime, Orbeez and a ball to spin in the centre." href="img/ee-08-sketch-textures.jpg" rel="noopener" target="_blank"><img alt="Pencil drawing of hands holding a round fidget with slime, Orbeez and a ball to spin in the centre." loading="lazy" src="img/ee-08-sketch-textures.jpg"/></a><figcaption>Mixed textures</figcaption></figure>
+<figure><a aria-label="Open full-size image: Material test comparing three prototypes: A, a pink balloon; B, a bag of red Orbeez; C, the blue stretchy clay ball." href="img/ee-04-material-test.jpg" rel="noopener" target="_blank"><img alt="Material test comparing three prototypes: A, a pink balloon; B, a bag of red Orbeez; C, the blue stretchy clay ball." loading="lazy" src="img/ee-04-material-test.jpg"/></a><figcaption>Material testing (A, B, C)</figcaption></figure>
+</div>
+</div>
+<div class="split case-sec">
+<div>
+<h3>The final concept</h3>
+<p>EchoEase is a tangible fidget device that translates hand movements into a gentle, evolving soundscape. The user's interaction shapes the audio feedback, turning nervous or restless movement into something calming and expressive — designed for therapy-like environments where it can support relaxation and free association without requiring verbal interaction.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;background:#fff;">
+<img alt="The final EchoEase prototype: a soft, round, blue fidget made of PVA clay with a stretchy outer layer." loading="lazy" src="img/ee-03-final-prototype.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:22%;box-sizing:border-box;"/>
+</div>
+</div>
+<div class="case-sec">
+<video class="case-video" controls="" playsinline="" poster="img/echoease-poster.jpg" preload="metadata" webkit-playsinline="true">
+<source src="video/echoease-demo.mp4" type="video/mp4"/>
+            Your browser doesn't support inline video — <a href="video/echoease-demo.mp4">download the clip</a> instead.
+          </video>
+<p class="case-video-cap">EchoEase in hand — movement shaping the soundscape in real time.</p>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Prototyping &amp; testing</h3>
+<p>We built a functional prototype using a Puck.js device to sense movement and trigger sound through an external speaker, tested in controlled, therapy-like settings. We observed how participants interacted with the object during conversation, whether the sound felt calming or distracting, and how it influenced focus and emotional atmosphere — leading to several iterations of the sound design and material form.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="A participant sitting cross-legged, holding and squeezing the blue fidget in both hands during a conversation." loading="lazy" src="img/ee-02-fidget-in-hand.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;"/>
+</div>
+</div>
+<div class="case-sec">
+<h3>Key outcome</h3>
+<p>Multi-sensory design — touch and sound together — can strongly shape emotional experience. Small changes in sound, material, or responsiveness could shift the experience from calming to distracting, showing how sensitive therapeutic interactions are to design detail.</p>
+</div>
+<div class="case-sec">
+<h3>What I learned</h3>
+<p>This taught me to design background interactions rather than attention-grabbing ones — and how much a soundscape can say that words can't, in a therapy setting.</p>
+</div>
+<div class="case-nextprev"><a href="#screenless-navigation">← Screenless Navigation for Tourists</a><a href="#smell-week">Smellscape →</a></div>
+</div>
+</div>
+</article>
+<!-- ============ CASE 04 — Reel Emotions ============ -->
+<article class="case" hidden="" id="case-reel-emotions">
+<div class="container">
+<div class="case-hero">
+<a class="case-back" href="#projects">← Back to case studies</a>
+<div class="case-num">Case 03 / 07</div>
+<h1 class="case-title">Reel Emotions</h1>
+<p class="case-sub">Designing for emotional reflection during short-form video scrolling.</p>
+<div class="case-meta">
+<span><b>Role</b> — Research, concept, prototyping, testing</span>
+<span><b>Team</b> — Individual project</span>
+<span><b>Context</b> — Bachelor Interaction Design</span>
+</div>
+<p class="case-pitch"><b>In short</b>A reflective journal that helps people notice how short-form video scrolling actually makes them feel — after, not during.</p>
+</div>
+<div class="case-intro">
+<div class="case-cover" style="position:relative;overflow:hidden;">
+<img alt="The physical reflective journal handed to participants as a cultural probe, open to show the printed emotion wheel and before/during/after scrolling prompt cards." loading="lazy" src="img/re-03-journal.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;"/>
+</div>
+<div>
+<p>Reel Emotions explores how short-form video scrolling affects users' emotional states, and how interaction design can support awareness instead of control. Rather than focusing on screen time, the project investigates what people feel while scrolling — and how those emotional shifts often go unnoticed.</p>
+</div>
+</div>
+<div class="case-body">
+<div class="case-sec">
+<h3>The problem</h3>
+<p>People often open TikTok or Instagram Reels to relax, escape, or pass time. During a short scrolling session, they experience rapid and intense emotional shifts without noticing or processing them. Most digital well-being tools focus on limiting time spent, but rarely address the emotional impact of the content itself.</p>
+</div>
+<div class="case-sec">
+<h3>The goal</h3>
+<p>How might we help users become more aware of their emotional responses to short-form video content in a way that supports reflection rather than control? The aim was not to stop people from scrolling, but to make the emotional experience more visible and easier to reflect on.</p>
+</div>
+<div class="case-sec">
+<h3>My role</h3>
+<p>This was an individual project. I planned and conducted the user research, designed the concept, built the provotype and digital prototype, and carried out user testing and analysis.</p>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Research &amp; key insights</h3>
+<p>I interviewed and observed active short-form video users, asking participants to reflect on their emotions before, during, and after scrolling sessions — using an emotion wheel and a guided reflective journal to support articulation.</p>
+<ul>
+<li>Participants experienced many, sometimes contradictory, emotions in very short periods</li>
+<li>Several users opened the app hoping to feel better, but often felt worse afterward</li>
+<li>Many underestimated how long they had been scrolling</li>
+<li>Reflecting on emotions made users more aware of how intense scrolling can be</li>
+</ul>
+<p class="insight">These insights shifted the focus of the project from time-based control to emotional awareness.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="The emotion wheel used to log feelings while scrolling, next to the resulting emotion-count chart over time." loading="lazy" src="img/re-02-wheel-chart.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="case-sec">
+<h3>Design explorations</h3>
+<p>Instead of jumping to one solution, I explored a physical reflective journal used before, during, and after scrolling, and a Figma prototype integrating reflection prompts into a phone-based experience — testing in-the-moment reflection against post-scrolling reflection. Early tests showed reflection during scrolling felt intrusive and unrealistic, which led to a shift toward reflection after the session instead.</p>
+</div>
+<div class="case-sec">
+<video class="case-video" controls="" playsinline="" poster="img/reel-emotions-poster.jpg" preload="metadata" style="max-width:260px; margin:0 auto;" webkit-playsinline="true">
+<source src="video/reel-emotions-prototype.mp4" type="video/mp4"/>
+            Your browser doesn't support inline video — <a href="video/reel-emotions-prototype.mp4">download the clip</a> instead.
+          </video>
+<p class="case-video-cap" style="text-align:center;">An early screen recording of the Figma prototype, from before the concept was rebuilt as a working web app — scrolling the feed, logging a feeling on the emotion wheel, and reviewing the emotion chart afterward. Try the built version at <a href="https://emotions-uejz.onrender.com/" rel="noopener" target="_blank">emotions-uejz.onrender.com →</a></p>
+</div>
+<div class="split case-sec">
+<div>
+<h3>The final concept</h3>
+<p>The final concept is a <strong>provotype</strong> — a reflective tool designed to provoke awareness rather than control behaviour. It takes the form of a guided journal that helps users reflect on their emotional state before and after scrolling, and on how the content they consumed made them feel.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="Hand-drawn sketch exploring the final prototype: emotion stats, content history, algorithm controls, and content-pattern suggestions." loading="lazy" src="img/re-04-sketch.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Prototyping &amp; testing</h3>
+<p>I tested the journal and digital prototype with regular short-form video users, focused on whether they could articulate their emotions more clearly, how reflection affected their perception of scrolling, and when reflection felt natural versus intrusive. Testing confirmed post-scrolling reflection felt more realistic and meaningful than reflection during scrolling.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="Two screens from the Figma prototype tested with participants: the welcome screen, and the pre-scrolling emotion wheel used to log how they feel before opening the app." loading="lazy" src="img/re-05-phones.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;"/>
+</div>
+</div>
+<div class="case-sec">
+<h3>Key outcome</h3>
+<p>Timing is critical. Interventions that interrupt immersive behaviour are often ignored or resisted, while reflection after the activity creates a more receptive moment for awareness and insight.</p>
+</div>
+<div class="case-sec">
+<h3>What I learned</h3>
+<p>This sharpened my interest in designing for awareness rather than control — and showed me how a provotype can surface a behaviour too emotionally loaded for a simple metric like screen time.</p>
+</div>
+<div class="case-nextprev"><a href="#library-codesign">← Library Co-Design for Children</a><a href="#heartvibes">HeartVibes →</a></div>
+</div>
+</div>
+</article>
+<!-- ============ CASE 05 — Library Co-Design ============ -->
+<article class="case" hidden="" id="case-library-codesign">
+<div class="container">
+<div class="case-hero">
+<a class="case-back" href="#projects">← Back to case studies</a>
+<div class="case-num">Case 02 / 07</div>
+<h1 class="case-title">Library Co-Design for Children</h1>
+<p class="case-sub">Participatory design workshops for inclusive library services.</p>
+<div class="case-meta">
+<span><b>Role</b> — Facilitation, research, analysis</span>
+<span><b>Team</b> — Group project</span>
+<span><b>Context</b> — Bachelor Interaction Design, Malmö University</span>
+</div>
+<p class="case-pitch"><b>In short</b>Co-design workshops using a bookmark-making activity to give children — not just their parents — a real voice in library services.</p>
+</div>
+<div class="case-intro">
+<div class="case-cover">
+<img alt="A flamingo-shaped reading stand on a library shelf, holding a speech bubble that reads 'Har du läst en bra bok? Ta en sticka och tipsa andra besökare om boken!' next to a rating card." loading="lazy" src="img/lib-09-deployed-flamingo.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"/>
+</div>
+<div>
+<p>Library Co-Design for Children is a participatory design project exploring how children and their parents can take part in shaping library services — especially in the context of unstaffed library hours. It focused on creating a space where children could express ideas, reflect on reading, and influence service design through hands-on activities.</p>
+</div>
+</div>
+<div class="case-body">
+<div class="case-sec">
+<h3>The problem</h3>
+<p>Libraries are increasingly introducing unstaffed hours, changing how children and families use these spaces. While designed for accessibility and efficiency, these services are often shaped primarily by adult assumptions rather than children's experiences and needs. Children are rarely given real influence over how library services are designed, even though they are frequent users — a gap between how services are planned and how they're actually experienced by young users.</p>
+</div>
+<div class="case-sec">
+<h3>The goal</h3>
+<p>How might we involve children and their parents in shaping library services in a way that supports inclusion, reflection, and a sense of ownership?</p>
+<ul>
+<li>Give children a real voice</li>
+<li>Encourage reflection on reading and library use</li>
+<li>Reveal whose needs are prioritized in family-oriented services</li>
+</ul>
+</div>
+<div class="case-sec">
+<h3>My role</h3>
+<ul>
+<li>Designing and facilitating the co-design activities</li>
+<li>Developing the workshop materials, including the bookmark activity</li>
+<li>Observing and documenting interactions between children and parents</li>
+<li>Contributing to the analysis from a participatory design perspective</li>
+</ul>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Research &amp; key observations</h3>
+<p>The project was grounded in participatory design and co-design methods, treating children as active contributors rather than passive users. We worked with children and parents in a library context to observe how decisions were made, who took initiative, and how ideas were negotiated within families.</p>
+<ul>
+<li>Parents often guided or reframed children's choices, even in activities meant to center the child's voice</li>
+<li>Children engaged more with open-ended questions than yes/no questions</li>
+<li>Hands-on, creative activities made it easier for children to express ideas</li>
+<li>The process revealed tensions between designing <em>for</em> children and designing <em>with</em> them</li>
+</ul>
+</div>
+<div class="split-plate">
+<img alt="A parent's and a child's hands both reaching for stickers during the bookmark-making workshop." loading="lazy" src="img/lib-05-making-group.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"/>
+</div>
+</div>
+<div class="case-sec">
+<h3>Design explorations</h3>
+<p>We explored creative, hands-on tasks rather than verbal interviews, open-ended prompts instead of predefined answers, and activities connecting reading, personal experience, and imagination. A key exploration used customizable bookmarks as a design probe, letting children reflect on what they read and express their thoughts visually and creatively rather than verbally.</p>
+</div>
+<div class="split case-sec">
+<div>
+<h3>The final concept</h3>
+<p>A co-design workshop where children and parents built and customized bookmarks and animal-shaped reading stands based on their own reading experiences — rating a book, writing a short recommendation, choosing stickers that reflected the story. Several became a small "Läsare tipsar" (readers recommend) system: recommendation cards sorted by age and left on the shelves for other young visitors to find. Rather than a single "solution," the outcome was a participatory process that surfaced insights about power, voice, and inclusion in service design.</p>
+</div>
+<div class="split-plate">
+<img alt="A row of finished animal-shaped reading stands — rabbit, owl, fox, cat, and flamingo — each with a speech-bubble recommendation card." loading="lazy" src="img/lib-07-finished-lineup.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"/>
+</div>
+</div>
+<div class="case-sec">
+<h3>Workshops &amp; observations</h3>
+<p>We facilitated the workshops in a library context, focusing not only on what was created, but on who took initiative, how choices were negotiated, when children's voices were supported or overridden, and how engagement changed with different types of prompts. These observations became central to our analysis of participation and power in the design process.</p>
+<div class="filmstrip">
+<figure><a aria-label="Open full-size image: The workshop kit: a laser-cut box of pre-cut sticker sheets and blank 'Läsare tipsar' recommendation cards, ready for the session." href="img/lib-01-materials.jpg" rel="noopener" target="_blank"><img alt="The workshop kit: a laser-cut box of pre-cut sticker sheets and blank 'Läsare tipsar' recommendation cards, ready for the session." loading="lazy" src="img/lib-01-materials.jpg"/></a><figcaption>Workshop kit</figcaption></figure>
+<figure><a aria-label="Open full-size image: Sticker sheets and materials laid out on a table before a session." href="img/lib-03-workshop-setup.jpg" rel="noopener" target="_blank"><img alt="Sticker sheets and materials laid out on a table before a session." loading="lazy" src="img/lib-03-workshop-setup.jpg"/></a><figcaption>Setting up</figcaption></figure>
+<figure><a aria-label="Open full-size image: A child gluing stickers onto a paper strip to build a reading stand." href="img/lib-04-making.jpg" rel="noopener" target="_blank"><img alt="A child gluing stickers onto a paper strip to build a reading stand." loading="lazy" src="img/lib-04-making.jpg"/></a><figcaption>Making, together</figcaption></figure>
+<figure><a aria-label="Open full-size image: Blank bookmark and stand templates, cut and ready to decorate." href="img/lib-06-template.jpg" rel="noopener" target="_blank"><img alt="Blank bookmark and stand templates, cut and ready to decorate." loading="lazy" src="img/lib-06-template.jpg"/></a><figcaption>Blank templates</figcaption></figure>
+<figure><a aria-label="Open full-size image: A finished bookmark, decorated with stickers, an age recommendation, and a handwritten note, resting on a book." href="img/lib-08-finished-example.jpg" rel="noopener" target="_blank"><img alt="A finished bookmark, decorated with stickers, an age recommendation, and a handwritten note, resting on a book." loading="lazy" src="img/lib-08-finished-example.jpg"/></a><figcaption>A finished bookmark</figcaption></figure>
+<figure><a aria-label="Open full-size image: Finished 'Läsare tipsar' recommendation cards on display in the library, sorted by reader age, with handwritten book titles and ratings." href="img/lib-10-deployed-tags.jpg" rel="noopener" target="_blank"><img alt="Finished 'Läsare tipsar' recommendation cards on display in the library, sorted by reader age, with handwritten book titles and ratings." loading="lazy" src="img/lib-10-deployed-tags.jpg"/></a><figcaption>On the shelf</figcaption></figure>
+<figure><a aria-label="Open full-size image: A close-up of recommendation cards in the library, including a child's handwritten tip: 'Ronaldo'." href="img/lib-11-deployed-closeup.jpg" rel="noopener" target="_blank"><img alt="A close-up of recommendation cards in the library, including a child's handwritten tip: 'Ronaldo'." loading="lazy" src="img/lib-11-deployed-closeup.jpg"/></a><figcaption>A child's own recommendation</figcaption></figure>
+</div>
+</div>
+<div class="case-sec">
+<h3>Key outcome</h3>
+<p>Participation isn't automatic just because children are present in a design activity. Adults often, unintentionally, shape or limit children's choices — raising real questions about whose needs are actually being addressed in "child-friendly" or "family-centered" services.</p>
+</div>
+<div class="case-sec">
+<h3>What I learned</h3>
+<p>This deepened my sense of how subtle power dynamics shape design outcomes — and how the way you frame a question can open participation up or shut it down without anyone meaning to.</p>
+</div>
+<div class="case-nextprev"><a href="#teaching-ai-to-teach">← Teaching AI to Teach</a><a href="#reel-emotions">Reel Emotions →</a></div>
+</div>
+</div>
+</article>
+<!-- ============ CASE 06 — Thesis ============ -->
+<article class="case" hidden="" id="case-teaching-ai-to-teach">
+<div class="container">
+<div class="case-hero">
+<a class="case-back" href="#projects">← Back to case studies</a>
+<div class="case-num">Case 01 / 07</div>
+<h1 class="case-title">Teaching AI to Teach</h1>
+<p class="case-sub">Designing GenAI interactions to support reflective learning in interaction design education.</p>
+<div class="case-meta">
+<span><b>Role</b> — Individual — Research through Design</span>
+<span><b>Supervisor</b> — Jens Pedersen</span>
+<span><b>Context</b> — Bachelor Interaction Design, Malmö University, 2026</span>
+</div>
+<p class="case-pitch"><b>In short</b>A bachelor's thesis on designing GenAI tools that teach interaction design students to think, not just get answers.</p>
+</div>
+<div class="case-intro">
+<div class="case-cover" style="position:relative;overflow:hidden;">
+<img alt="Illustration from the thesis exhibition poster: a student and a friendly AI robot at a desk with a reflections journal, the robot asking 'what would you be proud of learning through this?' — captioned 'Strengthens thinking. Builds independence.'" loading="lazy" src="img/tt-00-cover.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;"/>
+</div>
+<div>
+<p>My bachelor's thesis asks how generative AI interactions can be designed to support reflective learning in interaction design education — not whether students should use AI, but how the interaction itself, its tone, timing, and transparency, shapes whether using it builds a student's judgement or quietly replaces it.</p>
+<p>The thesis follows a Research through Design methodology, developed and tested iteratively with design students.</p>
+</div>
+</div>
+<div class="case-body">
+<div class="case-sec">
+<h3>The problem</h3>
+<p>Generative AI tools have moved into design education faster than pedagogy has caught up with them. Design students now routinely turn to tools like ChatGPT for feedback, ideation, and problem-solving — but most of these tools are built to be maximally helpful, not to teach. A tool that simply gives a good answer can quietly take the reflective work out of a student's hands — the struggling, comparing, and reasoning through alternatives — even when neither the student nor the tool intends that.</p>
+</div>
+<div class="case-sec">
+<h3>The goal</h3>
+<p>How can GenAI interactions be designed to support reflective learning in interaction design education, rather than substitute for it? The thesis treats this as an interaction design question first: not a matter of banning or allowing AI, but of designing the interaction — its tone, its timing, its visibility — so that using it builds a student's judgement rather than shortcuts it.</p>
+</div>
+<div class="case-sec">
+<h3>My role &amp; approach</h3>
+<p>This was an individual thesis built through Research through Design: literature review, iterative design and testing of a custom GPT-based tool with interaction design students, and analysis grounded in theories of dialogic teaching (Wegerif), scaffolding (Wood, Bruner &amp; Ross), and experiential learning (Hergenhahn &amp; Olson).</p>
+<p>A central piece of evidence is the contrast between a deliberately over-demanding early prompt experiment — which students disengaged from or worked around — and later, iterated versions of the tool that supported genuinely reflective engagement.</p>
+</div>
+<div class="case-sec">
+<img alt="The demanding prompt (Prompt A) rejecting a vague answer and refusing to summarize source material for the student, instead forcing repeated restatement of the problem with greater specificity before the conversation could continue." loading="lazy" src="img/tt-01-demanding-prompt.jpg" style="width:100%; max-width:720px; border-radius:4px; border:1px solid var(--line); display:block; margin:0 auto;"/>
+<p class="case-video-cap" style="text-align:center;">Fig. 2 from the thesis — the deliberately over-demanding early prompt: it refused to help until the student's framing was specific enough. Most students disengaged from it or worked around it rather than through it.</p>
+</div>
+<div class="split case-sec">
+<div>
+<h3>The contribution: agency, legibility, situatedness</h3>
+<p>Across iterations, the thesis's central finding is that the pedagogical value of a GenAI interaction depends on three things holding together:</p>
+<ul>
+<li><strong>Agency</strong> — does the student control the tone and direction of the interaction, or is the AI steering it?</li>
+<li><strong>Legibility</strong> — can the student see and understand what the AI is trying to do, not just what it outputs?</li>
+<li><strong>Situatedness</strong> — is the guidance grounded in the student's actual, current design process, or generic advice that could apply to anyone?</li>
+</ul>
+<p class="insight">Versions of the tool that respected all three consistently supported more reflective engagement than versions that were simply "more helpful."</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="The AI character from the thesis illustration asking legible, situated reflection questions such as 'what's one way you could approach this on your own?' beside a reflections journal." loading="lazy" src="img/tt-03-contribution.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="case-sec">
+<img alt="The system giving structured, corrective advice on prototype scope — a response one student described as sounding like a teacher or supervisor." loading="lazy" src="img/tt-02-iterated-advice.jpg" style="width:100%; max-width:720px; border-radius:4px; border:1px solid var(--line); display:block; margin:0 auto;"/>
+<p class="case-video-cap" style="text-align:center;">Fig. 4 from the thesis — a later, iterated version: still critical, but optional, legible, and grounded in the student's own prototype. One student said it "sounded like a teacher or supervisor."</p>
+</div>
+<div class="case-sec">
+<h3>Working the thesis into shape</h3>
+<p>The thesis went through many revision cycles after early feedback, which meant returning again and again to a hard question: what does the evidence actually support? Sections were rewritten around four specific, evidence-grounded findings; a sprawling discussion was condensed; and a figure combining several student conversation screenshots was redesigned more than once before settling on re-typeset vector typography that represented the interactions clearly without relying on raw screenshots.</p>
+</div>
+<div class="case-sec">
+<h3>Outcome</h3>
+<p>The pedagogical value of a GenAI tool in design education isn't a property of the underlying model — it's a property of the interaction design around it. The same model can shortcut learning or support it, depending on how much control, transparency, and grounding the interaction gives the student.</p>
+</div>
+<div class="case-sec">
+<h3>What I learned</h3>
+<p>This project pushed me to design at the level of an interaction's <em>intent</em>, not just its interface — the same words can read as a shortcut or an invitation to think, depending on when and how they're offered. It also gave me a lot of practice defending design decisions under real scrutiny: across revisions, I had to be precise about what my evidence actually supported, and rewrite conclusions until the claims matched the data rather than my hopes for it.</p>
+</div>
+<div class="case-nextprev"><a href="#projects">← All case studies</a><a href="#library-codesign">Library Co-Design for Children →</a></div>
+</div>
+</div>
+</article>
+<!-- ============ CASE 07 — Smellscape ============ -->
+<article class="case" hidden="" id="case-smell-week">
+<div class="container">
+<div class="case-hero">
+<a class="case-back" href="#projects">← Back to case studies</a>
+<div class="case-num">Case 07 / 07</div>
+<h1 class="case-title">Smellscape</h1>
+<p class="case-sub">Designing a puzzle you solve by scent, not sight.</p>
+<div class="case-meta">
+<span><b>Role</b> — Prototyping, testing, design journal</span>
+<span><b>Team</b> — Group project</span>
+<span><b>Context</b> — Studio coursework, Malmö University</span>
+</div>
+<p class="case-pitch"><b>In short</b>A week-long studio exercise prototyping a scent-driven escape room, where finding the right smell — not reading the right clue — unlocks each next step.</p>
+</div>
+<div class="case-intro">
+<div class="case-cover" style="position:relative;overflow:hidden;">
+<img alt="The final staged scene: a candlelit table set like a half-cleared estate sale, with old books, perfume bottles, a cigarette pack, and a glass box holding the escape key." loading="lazy" src="img/sw-01-cover.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+<div>
+<p>Smellscape was a studio week spent designing primarily through smell: could scent carry a puzzle's narrative and direction the way sight and text normally do? Over five days we moved through a string of fast, physical prototypes — an escape room with scented doors, a game built around a rosewater-filled egg, a labelled jar "pharmacy" — before converging on a staged, candlelit scene where every clue paired a short hint with a scent.</p>
+</div>
+</div>
+<div class="case-body">
+<div class="case-sec">
+<h3>The problem</h3>
+<p>Most puzzle and escape-room design leans on sight and text — visual clues, written riddles, objects to spot. Our brief flipped that: design something primarily through smell. Our first attempt showed why that's harder than it sounds. We hid scented papers around a room and put matching scents on the door, expecting players to sniff their way to the answer. Instead, they searched the room visually for pieces of paper and barely used their noses at all — scent had become just another thing to decode, not something to actually navigate by.</p>
+</div>
+<div class="case-sec">
+<h3>The goal</h3>
+<p>How might we design a scent-based puzzle where smell is something players actually use to navigate, rather than just one more object to search for?</p>
+<ul>
+<li>Make scent legible without over-explaining it in text</li>
+<li>Stop the game from collapsing into a visual hunt for scented objects</li>
+<li>Build a linear sequence players move through, scent by scent</li>
+<li>Keep materials affordable and easy to get hold of</li>
+</ul>
+</div>
+<div class="case-sec">
+<h3>My role</h3>
+<ul>
+<li>Built and tested scent-based props and hint mechanisms — jars, diffusers, scented paper and objects</li>
+<li>Co-designed the puzzle sequence and its narrative framing</li>
+<li>Wrote the day-by-day design journal that structured the team's iteration</li>
+<li>Facilitated and observed the final playtests, and helped synthesize findings afterward</li>
+</ul>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Research &amp; key insights</h3>
+<p>That first scented-door test taught us the central lesson of the whole week: without a narrower search space, players default back to vision. A later prototype — memorizing a sequence of three unlabelled scents, then re-identifying their order — worked far better. Players who connected each scent to a place or memory could recall the sequence reliably; players trying to name the scent outright often couldn't.</p>
+<ul>
+<li>Players default to sight and text first — scent has to be deliberately sought out, or it gets bypassed entirely</li>
+<li>Associating a scent with a memory or place made it much easier to recall than trying to name the scent itself</li>
+<li>Just placing a scented object in a room wasn't strong enough — players needed to bring it close to the nose</li>
+<li>Familiar, culturally loaded scents (like cigarette ash) read faster and clearer than neutral ones (like an unlabelled essential oil)</li>
+</ul>
+<p class="insight">"I think the egg was what controlled us, as we all understood that if it broke, then we would all lose."</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="The first scent-test materials: small bottles, folded cotton pads, and paper strips laid out for an early prototype." loading="lazy" src="img/sw-02-materials.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="case-sec">
+<h3>Design explorations</h3>
+<p>Before settling on a direction, we ran several fast, rough prototypes to see how much information players actually needed, and how much could be left to scent alone: a rose-water-filled egg players had to keep intact while playing, testing fragility and care as a mechanic in its own right; a labelled-jar "pharmacy cabinet," where a written hint pointed to a specific jar to find and smell; and a scent-memory round using unlabelled scents in a fixed sequence. Each version shifted the balance between text, scent, and object a little differently.</p>
+<div class="filmstrip">
+<figure><a aria-label="Open full-size image: Testing the rosewater-filled egg, cradled in a hand-made rubber-band frame, deliberately fragile." href="img/sw-03-egg-prototype.jpg" rel="noopener" target="_blank"><img alt="Testing the rosewater-filled egg, cradled in a hand-made rubber-band frame, deliberately fragile." loading="lazy" src="img/sw-03-egg-prototype.jpg"/></a><figcaption>The rosewater egg</figcaption></figure>
+<figure><a aria-label="Open full-size image: An early test placing a scent diffuser inside a cabinet as a locational hint." href="img/sw-04-cabinet-test.jpg" rel="noopener" target="_blank"><img alt="An early test placing a scent diffuser inside a cabinet as a locational hint." loading="lazy" src="img/sw-04-cabinet-test.jpg"/></a><figcaption>Diffuser cabinet test</figcaption></figure>
+<figure><a aria-label="Open full-size image: A hand-drawn sketch of the labelled-jar shelf concept, with scent names like orange, lime, and lavender." href="img/sw-05-jar-sketch.jpg" rel="noopener" target="_blank"><img alt="A hand-drawn sketch of the labelled-jar shelf concept, with scent names like orange, lime, and lavender." loading="lazy" src="img/sw-05-jar-sketch.jpg"/></a><figcaption>Jar-shelf sketch</figcaption></figure>
+<figure><a aria-label="Open full-size image: A sticky-note synthesis board weighing hint design, game rules, and prototype-building considerations." href="img/sw-06-synthesis-board.jpg" rel="noopener" target="_blank"><img alt="A sticky-note synthesis board weighing hint design, game rules, and prototype-building considerations." loading="lazy" src="img/sw-06-synthesis-board.jpg"/></a><figcaption>Synthesizing the rules</figcaption></figure>
+</div>
+</div>
+<div class="split case-sec">
+<div>
+<h3>The final concept</h3>
+<p>The final concept moved out of an abstract "escape room" and into a staged scene: a candlelit table set like a half-cleared estate sale — old books, perfume bottles, a cigarette pack, a glass box hiding a key. Every clue paired a short written hint with a scent: cigarette ash led to the pack; a note folded inside it pointed to a specific marked passage in an old book; the book carried a leather scent leading to a leather wallet; and the wallet held the final clue — ylang-ylang — leading to the jar that hid the escape key. The scenography did much of the explaining that text or signage usually has to do elsewhere.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="A detail of the final staged table: stacked old books, lit candles, and a glass box with a red velvet interior holding the escape key." loading="lazy" src="img/sw-07-final-table.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="split case-sec">
+<div>
+<h3>Prototyping &amp; testing</h3>
+<p>We ran the full sequence as a live playtest and recorded it, then had the chance to try several other groups' scent games at a shared studio session. Comparing our build to theirs — some centered on collecting matching scents, others on voting for a theme a partner had chosen from smell alone — made it clear how much the specific delivery method (jars, paper strips, straws) changed the experience, even where the underlying mechanic was similar.</p>
+</div>
+<div class="split-plate" style="position:relative;overflow:hidden;">
+<img alt="A playtester holding a written hint card next to the candlelit glass box, following the scent-and-text clue sequence." loading="lazy" src="img/sw-08-testing.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+</div>
+</div>
+<div class="case-sec">
+<h3>Findings from testing</h3>
+<ul>
+<li>Participants often struggled to connect a written hint to its scent without clearer rules or context</li>
+<li>Working in pairs reduced skipped steps and improved problem-solving through shared observation</li>
+<li>Scents were sometimes misidentified outright — leather was more than once read as smoke</li>
+<li>Diffusion alone wasn't effective; objects had to be brought close to the nose to register</li>
+<li>Participants with prior scent knowledge relied on smell more confidently than on the written clues</li>
+</ul>
+</div>
+<div class="case-sec">
+<h3>Key outcome</h3>
+<p>Designing with scent isn't just swapping one sense for another — it changes what "a clue" even means. A visual puzzle can be scanned and previewed at a glance; a scent has to be deliberately sought out. That single difference made pacing, familiarity, and clarity matter far more than they typically do in screen- or paper-based puzzle design.</p>
+</div>
+<div class="case-sec">
+<h3>What I learned</h3>
+<p>Working with the sense I'd designed for the least pushed me to think harder about what "giving a hint" really means — and showed me how much an object's fragility, familiarity, or history can do the same work that explanation usually does.</p>
+</div>
+<div class="case-nextprev"><a href="#echoease">← EchoEase</a><a href="#projects">All case studies →</a></div>
+</div>
+</div>
+</article>
+</div>
+<script>
+  (function(){
+    var home = document.getElementById('home');
+    var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+    var slugs = cases.map(function(c){ return c.id.replace('case-',''); });
+
+    function route(){
+      var hash = location.hash.replace('#','');
+      try { hash = decodeURIComponent(hash); } catch(e) {}
+      if (slugs.indexOf(hash) !== -1){
+        home.hidden = true;
+        cases.forEach(function(c){ c.hidden = (c.id !== 'case-' + hash); });
+        window.scrollTo(0,0);
+      } else {
+        home.hidden = false;
+        cases.forEach(function(c){ c.hidden = true; });
+        if (hash){
+          var target = document.getElementById(hash);
+          if (target){ requestAnimationFrame(function(){ target.scrollIntoView(); }); }
+        } else {
+          window.scrollTo(0,0);
+        }
+      }
+    }
+    window.addEventListener('hashchange', route);
+    route();
+
+    var toggle = document.getElementById('themeToggle');
+    var root = document.documentElement;
+    try {
+      var saved = localStorage.getItem('joudi-theme');
+      if (saved) root.setAttribute('data-theme', saved);
+    } catch(e){}
+    toggle.addEventListener('click', function(){
+      var current = root.getAttribute('data-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next;
+      if (!current) next = prefersDark ? 'light' : 'dark';
+      else if (current === 'dark') next = 'light';
+      else next = 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('joudi-theme', next); } catch(e){}
+    });
+  })();
+</script>
+</body></html>
